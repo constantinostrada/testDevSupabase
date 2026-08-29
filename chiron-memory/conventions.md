@@ -2,19 +2,10 @@
 
 A rule the codebase follows — naming, patterns, and where things live.
 
-## Toda tabla de datos de usuario lleva `user_id` + RLS contra `auth.uid()`
+## Toda tabla nueva del proyecto debe llevar `user_id` y policies de RLS basadas en `auth.ui…
 
-**What** · Cada tabla nueva en `public` que guarde datos de un usuario declara
-`user_id uuid references auth.users(id) on delete cascade`, hace
-`enable row level security` y define policies con `(select auth.uid()) = user_id`.
-`public.profiles` es el molde (ahí la columna se llama `id` porque es 1:1 con
-`auth.users`).
+What: Toda tabla nueva del proyecto debe llevar `user_id` y policies de RLS basadas en `auth.uid()` para aislar datos por usuario. · Why: Es el mecanismo elegido para cumplir el criterio de aceptación de aislamiento de datos por usuario sin lógica de autorización adicional en la app. · Where: supabase/migrations/20260828000000_init_profiles.sql, chiron-memory/decisions.md. <!-- id: 1b7b7024-1412-4924-8e60-750f5d181e18-1 -->
 
-**Why** · Es el único punto donde se aplica el aislamiento entre usuarios. Una
-tabla sin RLS queda legible entera desde el browser con la `anon key`. El
-`(select auth.uid())` va envuelto en subquery para que Postgres lo evalúe una
-vez por query y no una vez por fila.
+## `.gitignore` ignora `.env*` por defecto del scaffold de Next.js, así que se agregó la lín…
 
-**Where** · `supabase/migrations/20260828000000_init_profiles.sql`.
-
-**Learned** · 2026-08-28, al definir el esquema inicial.
+What: `.gitignore` ignora `.env*` por defecto del scaffold de Next.js, así que se agregó la línea `!.env.example` para poder commitear la plantilla de variables de entorno de Supabase. · Why: — · Where: .gitignore, .env.example. <!-- id: 1b7b7024-1412-4924-8e60-750f5d181e18-5 -->
